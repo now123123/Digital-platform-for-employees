@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>صحة الموظف - بلدية البطائح</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <nav class="topbar">
+    <a href="index.html">← العودة للرئيسية</a>
+    <strong>خدمة صحة الموظف</strong>
+  </nav>
+
+  <main class="page">
+    <section class="page-title">
+      <h1>نظام صحة الموظف والتأمين الصحي</h1>
+      <p>منظومة آمنة لإدارة طلبات إضافة / تعديل / إلغاء التأمين الصحي وربطها بملف الموظف.</p>
+    </section>
+
+    <section class="workflow">
+      <div class="step active">1<br>بيانات الطلب</div>
+      <div class="step">2<br>بيانات الموظف</div>
+      <div class="step">3<br>المرفقات</div>
+      <div class="step">4<br>الإرسال</div>
+    </section>
+
+    <form class="form-card" id="healthForm">
+      <h2 id="letterTitle">طلب إضافة تأمين صحي</h2>
+
+      <div class="grid">
+        <label>رقم الطلب المرجعي
+          <input type="text" id="refNo" readonly />
+        </label>
+
+        <label>تاريخ الطلب
+          <input type="date" id="requestDate" readonly />
+        </label>
+
+        <label>نوع الطلب
+          <select id="requestType">
+            <option value="add">إضافة تأمين صحي</option>
+            <option value="edit">تعديل بيانات التأمين الصحي</option>
+            <option value="cancel">إلغاء التأمين الصحي</option>
+            <option value="dependent-add">إضافة تابع</option>
+            <option value="dependent-remove">حذف تابع</option>
+          </select>
+        </label>
+
+        <label>حالة الطلب
+          <input type="text" value="جديد" readonly />
+        </label>
+
+        <label>اسم الموظف
+          <input type="text" data-private placeholder="الاسم الرباعي" />
+        </label>
+
+        <label>الرقم الإداري
+          <input type="text" data-private placeholder="مثال: 0000" />
+        </label>
+
+        <label>الإدارة / القسم
+          <input type="text" placeholder="الموارد البشرية" />
+        </label>
+
+        <label>الأولوية
+          <select>
+            <option>عادي</option>
+            <option>عاجل</option>
+          </select>
+        </label>
+      </div>
+
+      <label>ملاحظات الطلب
+        <textarea placeholder="تفاصيل مختصرة عن الطلب"></textarea>
+      </label>
+
+      <label>المرفقات
+        <input type="file" multiple />
+      </label>
+
+      <div class="actions">
+        <button type="button" onclick="saveDraft()">حفظ مسودة</button>
+        <button type="submit">إرسال إلى الاعتماد</button>
+      </div>
+    </form>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

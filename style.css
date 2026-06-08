@@ -1,0 +1,75 @@
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:"Cairo","Tahoma",Arial,sans-serif;
+  background:#f3f7f6;
+  color:#173b36;
+}
+.hero{
+  min-height:260px;
+  padding:35px;
+  background:linear-gradient(135deg,#07594f,#0f8b78);
+  color:white;
+  display:flex;
+  align-items:center;
+}
+.brand{display:flex;gap:18px;align-items:center}
+.logo{
+  width:74px;height:74px;border-radius:22px;
+  background:white;color:#07594f;
+  display:grid;place-items:center;
+  font-size:36px;font-weight:bold;
+}
+.dashboard,.page{width:min(1150px,92%);margin:30px auto}
+.welcome-card,.form-card,.service-card{
+  background:white;border-radius:24px;padding:25px;
+  box-shadow:0 12px 35px rgba(0,0,0,.08);
+}
+.services-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:20px;margin-top:22px;
+}
+.service-card{text-decoration:none;color:inherit;transition:.25s}
+.service-card:hover{transform:translateY(-6px)}
+.service-card.health{border:2px solid #0f8b78}
+.icon{font-size:38px}
+button{
+  border:0;border-radius:14px;padding:12px 22px;
+  background:#0f8b78;color:white;font-weight:bold;cursor:pointer;
+}
+.topbar{
+  background:#07594f;color:white;padding:16px 28px;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.topbar a{color:white;text-decoration:none}
+.page-title{
+  background:linear-gradient(135deg,#e7fbf7,#fff);
+  padding:25px;border-radius:24px;margin-bottom:20px;
+}
+.workflow{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:12px;margin-bottom:20px;
+}
+.step{
+  background:white;border-radius:18px;padding:14px;text-align:center;
+  box-shadow:0 8px 20px rgba(0,0,0,.06);
+}
+.step.active{background:#0f8b78;color:white}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:16px;
+}
+label{display:flex;flex-direction:column;gap:8px;margin-bottom:16px;font-weight:bold}
+input,select,textarea{
+  width:100%;padding:13px;border:1px solid #cbd9d6;
+  border-radius:14px;font-family:inherit;background:#fff;
+}
+textarea{min-height:110px}
+.actions{display:flex;gap:12px;justify-content:flex-end;flex-wrap:wrap}
+[data-private]{background:#fffdf4}
+@media(max-width:700px){
+  .workflow{grid-template-columns:1fr 1fr}
+  .hero{padding:24px}
+}
